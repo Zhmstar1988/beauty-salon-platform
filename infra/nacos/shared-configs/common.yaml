@@ -1,0 +1,11 @@
+# Nacos 共享配置 — 所有服务自动加载
+spring:
+  profiles:
+    active: dev
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false

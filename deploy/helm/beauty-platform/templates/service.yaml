@@ -1,0 +1,14 @@
+{{- $svcs := list "gateway" "auth" "user" "staff" "catalog" "inventory" "order" "payment" "recommendation" "notification" "reporting" "ops" }}
+{{- range $svc := $svcs }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: beauty-{{ $svc }}
+spec:
+  selector:
+    app: beauty-{{ $svc }}
+  ports:
+    - port: {{ add 8080 (index $svcs $svc) }}
+      targetPort: {{ add 8080 (index $svcs $svc) }}
+{{- end }}

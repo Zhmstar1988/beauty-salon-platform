@@ -1,0 +1,10 @@
+{
+  "name": "beauty-console",
+  "version": "1.0.0",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "ant-design-vue": "^4.1.0",
+    "@ant-design/pro-components": "^2.6.0"
+  }
+}

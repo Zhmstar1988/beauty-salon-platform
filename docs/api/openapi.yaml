@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Beauty Salon Platform API
+  version: 1.0.0
+  description: 美容院管理系统分布式微服务平台 API (300+ endpoints)
+servers:
+  - url: http://localhost:8080/api
+paths:
+  /auth/login:
+    post:
+      summary: 登录 (白名单)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account: { type: string }
+                password: { type: string }
+                role: { type: string, enum: [huiyuan, jishi, qiantai] }
+      responses:
+        "200": { description: token + userId + role }
+  /auth/register:
+    post:
+      summary: 注册 (白名单)
+  /order/Order/create:
+    post:
+      summary: 创建美容订单 — Seata AT 分布式事务 (order→inventory→catalog→payment)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderDTO"
+      responses:
+        "200": { description: 返回订单 }
+  /inventory/Inventory/{id}/deduct:
+    post:
+      summary: 库存扣减 — Seata AT 分支 (原子 SQL WHERE kucunyuliang >= qty)
+  /catalog/Catalog/meirongyongpin/{id}:
+    get:
+      summary: 美容用品价格查询 — Seata AT 只读分支
+  /payment/Payment/create:
+    post:
+      summary: 创建支付记录 — Seata AT 分支 (Mock Alipay/WeChat)
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CreateOrderDTO:
+      type: object
+      required: [userid, goodid, buynumber]
+      properties:
+        orderid: { type: string, description: "订单号,空则雪花算法生成" }
+        tablename: { type: string, default: meirongyongpin }
+        userid: { type: integer }
+        goodid: { type: integer }
+        goodname: { type: string }
+        buynumber: { type: integer }
+        discountprice: { type: number }
+        consignee: { type: string }

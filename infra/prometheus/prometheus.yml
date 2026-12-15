@@ -1,0 +1,47 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'beauty-gateway'
+    static_configs:
+      - targets: ['localhost:8080']
+  - job_name: 'beauty-auth'
+    static_configs:
+      - targets: ['localhost:8081']
+  - job_name: 'beauty-user'
+    static_configs:
+      - targets: ['localhost:8082']
+  - job_name: 'beauty-staff'
+    static_configs:
+      - targets: ['localhost:8083']
+  - job_name: 'beauty-catalog'
+    static_configs:
+      - targets: ['localhost:8084']
+  - job_name: 'beauty-inventory'
+    static_configs:
+      - targets: ['localhost:8085']
+  - job_name: 'beauty-order'
+    static_configs:
+      - targets: ['localhost:8086']
+  - job_name: 'beauty-payment'
+    static_configs:
+      - targets: ['localhost:8087']
+  - job_name: 'beauty-recommendation'
+    static_configs:
+      - targets: ['localhost:8088']
+  - job_name: 'beauty-notification'
+    static_configs:
+      - targets: ['localhost:8089']
+  - job_name: 'beauty-reporting'
+    static_configs:
+      - targets: ['localhost:8090']
+  - job_name: 'beauty-ops'
+    static_configs:
+      - targets: ['localhost:8091']
+  - job_name: 'nacos'
+    static_configs:
+      - targets: ['localhost:8848']
+  - job_name: 'seata'
+    static_configs:
+      - targets: ['localhost:8091']

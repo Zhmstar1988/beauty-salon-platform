@@ -1,0 +1,27 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: ops
+  profiles:
+    active: \
+  main:
+    allow-bean-definition-overriding: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Seata (if participating in distributed tx)
+
+
+# MyBatis-Plus
+
+
+# Nacos / Sentinel shared config via bootstrap.yml

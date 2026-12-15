@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: \
+        namespace: \
+      config:
+        server-addr: \
+        namespace: \
+        file-extension: yaml
+        shared-configs:
+          - data-id: common.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+          - data-id: redis.yaml
+            group: DEFAULT_GROUP
+            refresh: true

@@ -1,0 +1,23 @@
+environment: prod
+imagePullPolicy: Always
+replicas:
+  gateway: 6
+  auth: 4
+  user: 4
+  staff: 4
+  catalog: 6
+  inventory: 6
+  order: 8
+  payment: 4
+  recommendation: 3
+  notification: 3
+  reporting: 2
+  ops: 2
+hpa:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 50
+  targetCPUUtilizationPercentage: 70
+istio:
+  enabled: true
+  mTLS: STRICT

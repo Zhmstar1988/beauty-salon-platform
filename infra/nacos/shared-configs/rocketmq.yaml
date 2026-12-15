@@ -1,0 +1,5 @@
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: beauty-producer-group
+    send-message-timeout: 3000

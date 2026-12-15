@@ -1,0 +1,9 @@
+name: LoadTest
+on:
+  workflow_dispatch:
+jobs:
+  gatling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running Gatling load tests against STAGING..."

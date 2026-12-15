@@ -1,0 +1,20 @@
+environment: dev
+imagePullPolicy: IfNotPresent
+replicas:
+  gateway: 1
+  auth: 1
+  user: 1
+  staff: 1
+  catalog: 1
+  inventory: 1
+  order: 1
+  payment: 1
+  recommendation: 1
+  notification: 1
+  reporting: 1
+  ops: 1
+hpa:
+  enabled: false
+istio:
+  enabled: false
+  mTLS: DISABLE

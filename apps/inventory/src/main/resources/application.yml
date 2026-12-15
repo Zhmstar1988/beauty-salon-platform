@@ -1,0 +1,41 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: inventory
+  profiles:
+    active: \
+  main:
+    allow-bean-definition-overriding: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Seata (if participating in distributed tx)
+seata:
+  enabled: true
+  application-id: beauty-inventory
+  tx-service-group: beauty_tx_group
+  data-source-proxy:
+    enabled: true
+  config:
+    type: nacos
+  registry:
+    type: nacos
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.beauty.inventory.entity
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# Nacos / Sentinel shared config via bootstrap.yml

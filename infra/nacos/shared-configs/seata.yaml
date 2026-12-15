@@ -1,0 +1,10 @@
+seata:
+  enabled: true
+  application-id: beauty-service
+  tx-service-group: beauty_tx_group
+  data-source-proxy:
+    enabled: true
+  config:
+    type: nacos
+  registry:
+    type: nacos

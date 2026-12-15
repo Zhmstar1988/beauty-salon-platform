@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: beauty-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-user/beauty-salon-platform.git
+    targetRevision: main
+    path: deploy/helm/beauty-platform
+    helm:
+      valueFiles:
+        - values/${ARGOCD_ENV_ENV:-dev}.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: beauty-platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

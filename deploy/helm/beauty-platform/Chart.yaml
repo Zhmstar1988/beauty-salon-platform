@@ -1,0 +1,6 @@
+apiVersion: v2
+name: beauty-platform
+description: 美容院管理系统 12 微服务平台
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
