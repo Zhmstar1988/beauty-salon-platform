@@ -1,0 +1,54 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secret
+.env
+.env.local
+*.key
+*.p12
+*.jks
+credentials.json
+
+# Legacy / original source (do not commit)
+legacy/
+springbootsw863/
+
+# Maven wrapper / build artifacts
+mvnw.cmd
+mvnw
+build/
+out/
+*.bak
+*.tmp
+
+# Docker
+docker-compose.override.yml
+
+# Swp
+*.swp
+*.swo
